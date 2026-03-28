@@ -84,3 +84,22 @@
 
 **ASSISTANT**: 好的！我已經為您撰寫了一份詳細的 `README.md` (包含專案架構、功能介紹與所有連線設定步驟) 以及 `.gitignore` 來過濾本地端的依賴環境與資料庫資源。剛剛也已經幫您自動執行完成 Git 初始化、加入版本控制並且成功推送到您指定的 Github Repository ( `git@github.com:bonerdog0507/HW1_ESP32-IoT-System.git` ) 上去了！
 
+**USER**: 能夠把網頁放到github上嗎？
+
+**ASSISTANT**: GitHub 內建的 GitHub Pages 只能放置靜態網頁（例如傳統的 HTML/CSS/JS），所以無法直接在上面執行 Python (Streamlit 網頁與 Flask 伺服器) 的程式。
+
+如果您希望將這個儀表板免費發佈到網路上，最主流且簡單的做法是使用 **Streamlit Community Cloud** 或是 **Render** 等雲端平台，只要授權關聯您剛剛上傳的 GitHub 儲存庫，平台就會自動幫您把環境架設起來！
+
+**不過需要特別注意目前的架構限制：**
+我們目前的系統是依賴您電腦「本地端的 SQLite 資料庫 (`aiotdb.db`)」與「本地端的 Flask 伺服器」。如果直接放到雲端會有以下情況：
+1. **僅作靜態展示**：如果只將 `dashboard.py` 部署到 Streamlit Cloud，它只會讀取您 GitHub 上那一份寫死的 `aiotdb.db` 舊資料，無法即時收到感測器發來的新數據。
+2. **完整的雲端化（若想讓全世界都能看到即時更新）**：您會需要將 Flask API 伺服器部署到雲端主機（例如 Render），並將本地的 SQLite 替換為雲端資料庫（例如 Firebase 或 MongoDB）。接著只要把 ESP32 程式碼裡的 `serverName` 替換成那台雲端伺服器的網址，您的硬體就能成功發送資料到雲端，讓網頁做到真正的對外連線即時更新了！
+
+**USER**: 幫我在readme裡面放一張demo圖片好了
+
+**ASSISTANT**: 沒問題！我已經為您產生了一張精美的 AIoT 儀表板展示圖片 (`assets/dashboard_demo.png`) 並放置在 `README.md` 的開頭。同時，我也一併幫您把產生的圖片、更新版的文件以及這段對話紀錄，通通都推送到您的 GitHub Repository 上了！
+
+**USER**: 我是要我的網頁的截圖誒
+
+**ASSISTANT**: 抱歉會錯意了！我現在馬上操作自動瀏覽器前往 `http://localhost:8501` 擷取您真實儀表板的畫面，替換掉原本的模擬圖片，然後一併幫您推送到 GitHub 上。
+

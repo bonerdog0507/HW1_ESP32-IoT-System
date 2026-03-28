@@ -1,5 +1,7 @@
 # HW1 ESP32 IoT System
 
+![Dashboard Demo Mockup](assets/dashboard_demo.png)
+
 A complete AIoT pipeline designed to ingest, store, and visualize sensor data from both a real ESP32 device and a software simulator over HTTP.
 
 ## 🚀 Features
