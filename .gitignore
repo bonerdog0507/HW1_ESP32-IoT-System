@@ -1,0 +1,29 @@
+# Virtual Environments
+project/venv/
+venv/
+env/
+
+# Database files
+*.db
+*.sqlite
+project/aiotdb.db
+
+# Python caching
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Geminis generated items
+.gemini/
